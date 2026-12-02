@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">{{ title() }}</a>
+
+    <!-- Le bouton hamburger est supprimé ou caché automatiquement par navbar-expand -->
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav"> 
+        <a class="nav-link" routerLinkActive="active" routerLink="/accueil">Accueil</a>
+        <a class="nav-link"  routerLinkActive="active" routerLink="/morceau/search">Liste des morceaux</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="container">
+    <router-outlet></router-outlet>
+
+</div>
+<div style="position: fixed; bottom: 1em; right:1em">
+    <monapp-notification-display></monapp-notification-display>
+</div>

@@ -1,0 +1,16 @@
+@if(results!=undefined){
+<h4>{{results.length}} results</h4>
+<ul class="list-group">
+    @for(r of results;track r){
+    <li data-test-id="search-result" [routerLink]="r.link" class="list-group-item d-flex justify-content-between align-items-start">
+        <div class="ms-2 me-auto">
+            <div data-test-id="search-result-libelle" class="fw-bold">{{r.libelle}}</div>
+            {{r.indication}}
+        </div>
+    </li>
+    }
+</ul>
+}
+@else {
+<div>Aucun résultat pour l'instant</div>
+}

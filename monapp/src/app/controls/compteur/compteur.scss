@@ -1,0 +1,9 @@
+.valid{
+    background-color: transparent;
+    font-size: 2em;
+}
+
+.invalid{
+    @extend .valid;
+    background-color: red;
+}

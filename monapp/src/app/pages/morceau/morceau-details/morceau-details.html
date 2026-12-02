@@ -1,0 +1,29 @@
+@if(morceau() ; as m){
+<h4>{{m.titre}}</h4>
+<div class="form-group">
+    <label>Artiste</label>
+    <div class="form-control">{{m.artiste | titlecase}}</div>
+</div>
+<div class="form-group">
+    <label>Date de sortie</label>
+    <div class="form-control">{{m.dateSortie| date : 'MMMM yyyy'}}</div>
+</div>
+
+<div class="form-group">
+    <label>Durée</label>
+    <div class="form-control">{{m.dureeSecondes| number : '.2-2'}}</div>
+</div>
+
+<div class="form-group">
+    <label>Français</label>
+    <div class="form-control">{{m.francais | ouinon : 'O':'N'}}</div>
+</div>
+
+<button class="btn btn-primary" routerLink="/morceau/edit/{{m.cle}}">Editer</button>
+}
+@else {
+<div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading…</span>
+</div>
+
+}

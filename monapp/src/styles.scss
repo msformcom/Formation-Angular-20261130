@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+$primary:darkgreen;
+
+@import "./styles/bootstrap.scss";
+
+
+.navbar-nav .nav-link.active, .navbar-nav .nav-link.show{
+    background-color: $primary;
+    border-radius: $spacer;
+}
+
+.mouse-in{
+    background-color: bisque;
+}
+
+input.ng-dirty.ng-invalid{
+    @extend .is-invalid;  // class bootstrap
+}

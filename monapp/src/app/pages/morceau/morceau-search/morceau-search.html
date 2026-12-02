@@ -1,0 +1,29 @@
+<h3>Recherche de morceaux de musique</h3>
+
+
+<form (input)="rechercher()">
+    <div class="form-field">
+        <label class="form-label">Texte</label>
+        <input class="form-control" name="text" [(ngModel)]="search.text">
+    </div>
+    <div class="form-field">
+        <label class="form-label">Année</label>
+        <select class="form-control" name="annee" [(ngModel)]="search.annee">
+            <option value="">---</option>
+            @for(a of annees;track a){
+            <option value="{{a}}">{{a}}</option>
+            }
+        </select>
+    </div>
+    <div>
+        <button class="btn btn-primary" (click)="rechercher()">Rechercher</button>
+    </div>
+</form>
+@if(resultats()){
+<monapp-search-results [results]="resultats()"></monapp-search-results>
+}
+@else {
+<div  class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading…</span>
+</div>
+}

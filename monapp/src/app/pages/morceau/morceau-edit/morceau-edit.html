@@ -1,0 +1,23 @@
+@if(morceau() ; as m){
+<h4>{{m.titre}}</h4>
+<form #formModel="ngForm" (ngSubmit)="updateMorceau()">
+    {{m | json}}
+    <div class="form-group">
+        <label>Artiste</label>
+        <input #artisteModel="ngModel" name="Nom de l'artiste" [(ngModel)]="m.artiste" class="form-control" required
+            minlength="2" maxlength="10">
+        <monapp-validation [errors]="artisteModel.errors" [name]="artisteModel.name"></monapp-validation>
+        
+    </div>
+
+    <button [disabled]="formModel.invalid || formModel.pristine" class="btn btn-primary">Valider</button>
+
+</form>
+
+}
+@else {
+<div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+    <span class="visually-hidden">Loading…</span>
+</div>
+
+}

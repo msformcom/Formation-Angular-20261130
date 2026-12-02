@@ -1,0 +1,9 @@
+<p>accueil works!</p>
+
+<div #refDiv 
+    #reftc="monappTimeCounter"
+    style="width: 100px;height: 100px;border:solid 2px red;" monappTimeCounter></div>
+
+<button (click)="refDiv.innerHTML=refDiv.innerHTML+'*'">Ajout *</button>
+
+<div>Temps passé sur le div :{{reftc.totalMs()}}</div>

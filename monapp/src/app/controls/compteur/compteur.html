@@ -1,0 +1,26 @@
+<H3>Compteur</H3>
+@if(inputValidity){
+    <div >
+        <label [ngStyle]="labelStyle"  title="La valeur est {{compteurValue}}">Valeur du compteur</label>
+        <!-- <div    style="color:red;"
+            [title]="'La valeur est '+compteurValue"
+                [attr.data-value]="compteurValue"  
+                [style.color]="compteurValue<0?'red':'green'"
+                [style.backgroundColor]="compteurValue>0?'blue':'yellow'"
+                [style.background-color]="compteurValue>0?'blue':'yellow'"
+                [style.width.px]="50+compteurValue*10"
+                >{{compteurValue}}</div> -->
+                <div
+                    [ngClass]="compteurClasses"
+                    [class.valid]="compteurValueValid"
+                    [class.invalid]="!compteurValueValid"
+                    >{{compteurValue}}</div>
+    </div>
+
+
+    <button (click)="increment(-1)">-1</button>
+    <button (click)="increment(1)">+1</button>
+} @else {
+    <div>Erreur de min {{min}} et max {{max}}</div>
+}
+

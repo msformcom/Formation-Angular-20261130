@@ -1,0 +1,8 @@
+
+    @for(n of notificationService?.notifications();track n){
+   
+        <div class="alert alert-{{n.criticite}}">
+            {{n.message}}
+        </div>
+
+    }
